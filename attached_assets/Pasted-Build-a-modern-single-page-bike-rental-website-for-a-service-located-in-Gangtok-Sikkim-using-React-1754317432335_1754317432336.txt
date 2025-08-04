@@ -1,0 +1,107 @@
+Build a modern single-page bike rental website for a service located in Gangtok, Sikkim, using React for the frontend and Node.js with Express for the backend. Use PostgreSQL as the database to store bike details and their availability. Allow users to browse available bikes, select a bike and rental dates, and book through WhatsApp by generating a pre-filled WhatsApp message. Provide an admin interface to add/edit bikes and toggle their availability, secured behind simple authentication. The design should be clean, mobile-responsive, and user-friendly.
+
+Feature Requirements:
+
+Frontend (React):
+Single-page layout with distinct sections: Hero banner, Bike showcase, Booking form, About/Contact.
+
+Show all bikes with image, model name, specs, daily price, and availability status.
+
+Only show available bikes in the booking form dropdown.
+
+Booking form captures:
+
+User name
+
+Phone number
+
+Choice of bike (from available bikes)
+
+Rental start and end dates
+
+On submission, open a WhatsApp chat window via a generated deep link that contains a message with booking details:
+
+text
+Hi! I want to book [Bike Model] from [Start Date] to [End Date]. My name is [User Name]. Kindly assist.
+Responsive design for mobile and desktop.
+
+Admin section (accessible via login or simple password prompt):
+
+Add new bikes (name, image URL, specs, price, availability)
+
+Edit existing bike details and availability status
+
+Keep UI simple and clean for easy management
+
+Backend (Node.js/Express):
+REST API endpoints:
+
+GET /bikes — list all bikes
+
+POST /bikes — add a new bike (admin only)
+
+PUT /bikes/:id — update bike details including availability (admin only)
+
+Optional: simple authentication for admin routes
+
+Connect securely to a PostgreSQL database to persist bike data:
+
+Bike table columns to include: id (PK), model, image_url, specs, price_per_day, available (boolean)
+
+Handle input validation and errors
+
+Serve the React frontend and API from the same server, or separate as needed
+
+Database (PostgreSQL):
+Create a bikes table with columns:
+
+id — primary key, auto-generated
+
+model (string)
+
+image_url (string)
+
+specs (text)
+
+price_per_day (numeric/decimal)
+
+available (boolean)
+
+Use an easy-to-host PostgreSQL database provider compatible with Vercel free plan (e.g., Vercel Postgres, Supabase, or PlanetScale with PostgreSQL)
+
+Ensure connection credentials are secured with environment variables
+
+Additional Recommendations:
+
+Use libraries like React Hook Form for the booking form.
+
+For styling, choose from Chakra UI, Tailwind CSS, or Material-UI to speed up UI development.
+
+Use Prisma or Sequelize as an ORM for easier DB queries and migrations.
+
+Protect the admin routes with basic authentication or JWT-based auth.
+
+Add toast or alert notifications for form submissions and admin operations.
+
+Deploy to Vercel with environment variables holding your database connection info.
+
+Deployment & Setup Instructions:
+
+Include a README detailing setup:
+
+How to configure PostgreSQL URI/environment variables.
+
+How to run backend and frontend locally.
+
+How to deploy to Vercel.
+
+Instructions for admin access and managing bikes.
+
+Ensure all secrets (DB credentials) are stored securely.
+
+Test WhatsApp message links on both desktop and mobile.
+
+Example WhatsApp Deep Link Format:
+
+text
+https://wa.me/<YOUR_PHONE>?text=Hi!%20I%20want%20to%20book%20[Royal%20Enfield]%20from%20[10%20Aug%202025]%20to%20[12%20Aug%202025].%20My%20name%20is%20[John%20Doe].
